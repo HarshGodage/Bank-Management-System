@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magadha Bank | Our Security</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            background-color: #0a0e13;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .main-content {
+            flex: 3;
+            overflow-y: auto;
+            height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(10, 14, 19, 0.9) 0%, rgba(26, 42, 58, 0.95) 100%);
+            color: #f0f0f0;
+        }
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            flex-direction: column;
+        }
+        .bank-branding {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-direction: column;
+            text-align: center;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .main-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a2a3a;
+            font-weight: bold;
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .main-logo::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .bank-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f1e5ac;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            margin-top: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .bank-name::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37 0%, #f1e5ac 100%);
+            margin: 8px auto;
+            border-radius: 3px;
+        }
+        .rbi-logo {
+            height: 35px;
+            margin-top: 15px;
+            filter: brightness(0) invert(1);
+        }
+        .hero {
+            padding: 70px 0;
+            text-align: center;
+            background: linear-gradient(rgba(10, 14, 19, 0.7), rgba(26, 42, 58, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a2a3a" width="100" height="100"/><path fill="%23d4af37" fill-opacity="0.1" d="M30,10L50,30L70,10L90,30L70,50L90,70L70,90L50,70L30,90L10,70L30,50L10,30L30,10Z"/></svg>');
+            border-radius: 12px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #f1e5ac;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            color: #d4af37;
+            text-decoration: none;
+            position: relative;
+        }
+        .hero h1 span::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(212, 175, 55, 0.3);
+            z-index: -1;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            color: #1a2a3a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        .security-measures {
+            margin: 50px 0;
+        }
+        .security-measures h2 {
+            font-size: 28px;
+            color: #f1e5ac;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        .security-measures p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .terms-conditions {
+            background: linear-gradient(135deg, rgba(10, 14, 19, 0.7) 0%, rgba(26, 42, 58, 0.7) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            margin: 50px 0;
+        }
+        .terms-conditions h2 {
+            font-size: 24px;
+            color: #f1e5ac;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+        .terms-conditions p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            body {
+                flex-direction: column;
+            }
+            .main-content {
+                max-width: 100%;
+            }
+            .hero {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <header>
+                <div class="bank-branding">
+                    <div class="logo-container">
+                        <div class="main-logo">MB</div>
+                        <div class="bank-name">MAGADHA BANK</div>
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/55/Reserve_Bank_of_India_Logo.svg/1200px-Reserve_Bank_of_India_Logo.svg.png" alt="Reserve Bank of India" class="rbi-logo">
+                </div>
+            </header>
+            <section class="hero">
+                <h1>Our <span>Security</span></h1>
+                <p>At Magadha Bank, we prioritize your security. We employ state-of-the-art security measures to ensure your financial transactions are safe and secure.</p>
+                <a href="#" class="cta-button">Learn More</a>
+            </section>
+            <section class="security-measures">
+                <h2>Security Measures</h2>
+                <p>Magadha Bank is committed to providing a secure banking experience. We use advanced security protocols to protect your information and transactions.</p>
+                <ul>
+                    <li><strong>Multi-Factor Authentication:</strong> We require multiple forms of verification to access your account.</li>
+                    <li><strong>24/7 Fraud Monitoring:</strong> Our systems continuously monitor for suspicious activity.</li>
+                    <li><strong>Encrypted Transactions:</strong> All transactions are encrypted to prevent unauthorized access.</li>
+                    <li><strong>Regular Security Audits:</strong> We conduct regular audits to ensure our systems are secure.</li>
+                </ul>
+            </section>
+            <section class="terms-conditions">
+                <h2>Terms and Conditions</h2>
+                <p>By using Magadha Bank's services, you agree to the following terms and conditions:</p>
+                <ol>
+                    <li><strong>Account Access:</strong> You are responsible for maintaining the confidentiality of your account credentials.</li>
+                    <li><strong>Transactions:</strong> All transactions are subject to verification and may be subject to limits.</li>
+                    <li><strong>Security Measures:</strong> We reserve the right to implement additional security measures as needed.</li>
+                    <li><strong>Privacy Policy:</strong> We are committed to protecting your personal information and will only use it as necessary for the services you have requested.</li>
+                </ol>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

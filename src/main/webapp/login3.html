@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magadha Bank | Low Interest Loans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            background-color: #0a0e13;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .main-content {
+            flex: 3;
+            overflow-y: auto;
+            height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(10, 14, 19, 0.9) 0%, rgba(26, 42, 58, 0.95) 100%);
+            color: #f0f0f0;
+        }
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            flex-direction: column;
+        }
+        .bank-branding {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-direction: column;
+            text-align: center;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .main-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a2a3a;
+            font-weight: bold;
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .main-logo::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .bank-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f1e5ac;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            margin-top: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .bank-name::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37 0%, #f1e5ac 100%);
+            margin: 8px auto;
+            border-radius: 3px;
+        }
+        .rbi-logo {
+            height: 35px;
+            margin-top: 15px;
+            filter: brightness(0) invert(1);
+        }
+        .hero {
+            padding: 70px 0;
+            text-align: center;
+            background: linear-gradient(rgba(10, 14, 19, 0.7), rgba(26, 42, 58, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a2a3a" width="100" height="100"/><path fill="%23d4af37" fill-opacity="0.1" d="M30,10L50,30L70,10L90,30L70,50L90,70L70,90L50,70L30,90L10,70L30,50L10,30L30,10Z"/></svg>');
+            border-radius: 12px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #f1e5ac;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            color: #d4af37;
+            text-decoration: none;
+            position: relative;
+        }
+        .hero h1 span::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(212, 175, 55, 0.3);
+            z-index: -1;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            color: #1a2a3a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        .loan-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 50px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .loan-stat {
+            flex: 1;
+            min-width: 280px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            transition: all 0.4s;
+            background-color: rgba(26, 42, 58, 0.7);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            color: #f0f0f0;
+        }
+        .loan-stat:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            background-color: rgba(26, 42, 58, 0.9);
+        }
+        .loan-stat::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(212, 175, 55, 0) 100%);
+            z-index: 0;
+        }
+        .loan-stat h3 {
+            margin-bottom: 18px;
+            color: #f1e5ac;
+            font-size: 22px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            z-index: 1;
+        }
+        .loan-stat p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 1;
+        }
+        .loan-calculator-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 50px 0;
+        }
+        .loan-calculator {
+            background: linear-gradient(135deg, rgba(10, 14, 19, 0.7) 0%, rgba(26, 42, 58, 0.7) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            width: 48%;
+        }
+        .loan-calculator h2 {
+            color: #f1e5ac;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 24px;
+            font-family: 'Playfair Display', serif;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f1e5ac;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #2c3e50;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: rgba(10, 14, 19, 0.5);
+            color: #f0f0f0;
+        }
+        .form-group input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+            outline: none;
+            background-color: rgba(10, 14, 19, 0.7);
+        }
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+        .calculate-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            color: #1a2a3a;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+        .calculate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+        .how-to-use {
+            background: linear-gradient(135deg, rgba(10, 14, 19, 0.7) 0%, rgba(26, 42, 58, 0.7) 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            width: 48%;
+            color: #f0f0f0;
+        }
+        .how-to-use h2 {
+            color: #f1e5ac;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 24px;
+            font-family: 'Playfair Display', serif;
+        }
+        .how-to-use p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .loan-calculator-container {
+                flex-direction: column;
+            }
+            .loan-calculator, .how-to-use {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <header>
+                <div class="bank-branding">
+                    <div class="logo-container">
+                        <div class="main-logo">MB</div>
+                        <div class="bank-name">MAGADHA BANK</div>
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/55/Reserve_Bank_of_India_Logo.svg/1200px-Reserve_Bank_of_India_Logo.svg.png" alt="Reserve Bank of India" class="rbi-logo">
+                </div>
+            </header>
+            <section class="hero">
+                <h1>Low Interest <span>Loans</span></h1>
+                <p>Magadha Bank offers a variety of low interest loans to suit your needs, from home loans to business loans. Apply now and enjoy competitive rates.</p>
+                <a href="#" class="cta-button">Apply Now</a>
+            </section>
+            <section class="loan-stats">
+                <div class="loan-stat">
+                    <h3>Total Loans Granted</h3>
+                    <p>Over 10,000 customers have benefited from our loan services.</p>
+                </div>
+                <div class="loan-stat">
+                    <h3>Total Loan Amount</h3>
+                    <p>₹500 Crore in loans granted to our valued customers.</p>
+                </div>
+                <div class="loan-stat">
+                    <h3>Interest Rates</h3>
+                    <p>Competitive rates starting from 7.25% for home loans, 8.50% for car loans, and 10.50% for business loans.</p>
+                </div>
+            </section>
+            <section class="loan-calculator-container">
+                <div class="loan-calculator">
+                    <h2>Loan Interest Calculator</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="loan-amount">Loan Amount</label>
+                            <input type="number" id="loan-amount" placeholder="Enter loan amount">
+                        </div>
+                        <div class="form-group">
+                            <label for="interest-rate">Interest Rate (%)</label>
+                            <input type="number" id="interest-rate" placeholder="Enter interest rate">
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-term">Loan Term (Years)</label>
+                            <input type="number" id="loan-term" placeholder="Enter loan term">
+                        </div>
+                        <button type="button" onclick="calculateEMI()" class="calculate-button">Calculate EMI</button>
+                    </form>
+                    <div id="result" style="margin-top: 20px; text-align: center; color: #d4af37; font-size: 20px;"></div>
+                </div>
+                <div class="how-to-use">
+                    <h2>How to Use</h2>
+                    <p>To calculate your loan EMI, follow these simple steps:</p>
+                    <ol>
+                        <li>Enter the loan amount you wish to borrow.</li>
+                        <li>Enter the interest rate provided by the bank.</li>
+                        <li>Enter the loan term in years.</li>
+                        <li>Click the 'Calculate EMI' button to see your estimated monthly installment.</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script>
+        function calculateEMI() {
+            const loanAmount = document.getElementById('loan-amount').value;
+            const interestRate = document.getElementById('interest-rate').value;
+            const loanTerm = document.getElementById('loan-term').value;
+
+            if (!loanAmount || !interestRate || !loanTerm) {
+                document.getElementById('result').innerText = "Please fill in all fields.";
+                return;
+            }
+
+            const monthlyInterestRate = interestRate / 12 / 100;
+            const numberOfPayments = loanTerm * 12;
+            const emi = (loanAmount * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, numberOfPayments)) / (Math.pow(1 + monthlyInterestRate, numberOfPayments) - 1);
+
+            document.getElementById('result').innerText = `Your estimated EMI is ₹${emi.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

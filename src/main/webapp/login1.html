@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magadha Bank | Our History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0a0e13;
+            font-family: 'Montserrat', sans-serif;
+            color: #f0f0f0;
+        }
+        .container {
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            flex-direction: column;
+        }
+        .bank-branding {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-direction: column;
+            text-align: center;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .main-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a2a3a;
+            font-weight: bold;
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .main-logo::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .bank-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f1e5ac;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            margin-top: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .bank-name::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37 0%, #f1e5ac 100%);
+            margin: 8px auto;
+            border-radius: 3px;
+        }
+        .rbi-logo {
+            height: 35px;
+            margin-top: 15px;
+            filter: brightness(0) invert(1);
+        }
+        .history-section {
+            padding: 70px 0;
+            text-align: center;
+            background: linear-gradient(rgba(10, 14, 19, 0.7), rgba(26, 42, 58, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a2a3a" width="100" height="100"/><path fill="%23d4af37" fill-opacity="0.1" d="M30,10L50,30L70,10L90,30L70,50L90,70L70,90L50,70L30,90L10,70L30,50L10,30L30,10Z"/></svg>');
+            border-radius: 12px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .history-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #f1e5ac;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+        .history-section p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #d4af37 0%, #f1e5ac 100%);
+            color: #1a2a3a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(212, 175, 55, 0.4);
+        }
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        .team-section {
+            padding: 70px 0;
+            text-align: center;
+            background: linear-gradient(rgba(10, 14, 19, 0.7), rgba(26, 42, 58, 0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a2a3a" width="100" height="100"/><path fill="%23d4af37" fill-opacity="0.1" d="M30,10L50,30L70,10L90,30L70,50L90,70L70,90L50,70L30,90L10,70L30,50L10,30L30,10Z"/></svg>');
+            border-radius: 12px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .team-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: #f1e5ac;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+        .team-section p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        .team-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .team-member {
+            background-color: rgba(26, 42, 58, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            width: calc(33.333% - 20px);
+            text-align: center;
+        }
+        .team-member h3 {
+            font-size: 22px;
+            color: #f1e5ac;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+        }
+        .team-member p {
+            font-size: 16px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="bank-branding">
+                <div class="logo-container">
+                    <div class="main-logo">MB</div>
+                    <div class="bank-name">MAGADHA BANK</div>
+                </div>
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/55/Reserve_Bank_of_India_Logo.svg/1200px-Reserve_Bank_of_India_Logo.svg.png" 
+                     alt="Reserve Bank of India" class="rbi-logo">
+            </div>
+        </header>
+        
+        <section class="history-section">
+            <h2>Our History</h2>
+            <p>Founded in 1985, Magadha Bank has a rich history of providing secure and reliable banking services to its customers. Over the years, we have grown to become one of the most trusted financial institutions in the region.</p>
+            <p>Our commitment to excellence and customer satisfaction has been the cornerstone of our success. We have consistently innovated and adapted to the changing needs of our customers, ensuring that we remain at the forefront of the banking industry.</p>
+            <p>Today, Magadha Bank offers a wide range of services, from traditional banking to cutting-edge digital solutions. Our experienced team of professionals is dedicated to providing personalized service and support to each and every customer.</p>
+            <a href="#" class="cta-button">Learn More About Our History</a>
+        </section>
+        
+        <section class="team-section">
+            <h2>Our Team</h2>
+            <p>Meet the dedicated team members who make Magadha Bank a trusted institution.</p>
+            <div class="team-list">
+                <div class="team-member">
+                    <h3>John Doe</h3>
+                    <p>Chief Executive Officer</p>
+                </div>
+                <div class="team-member">
+                    <h3>Jane Smith</h3>
+                    <p>Chief Financial Officer</p>
+                </div>
+                <div class="team-member">
+                    <h3>Michael Brown</h3>
+                    <p>Head of Retail Banking</p>
+                </div>
+                <div class="team-member">
+                    <h3>Sarah Johnson</h3>
+                    <p>Head of Digital Banking</p>
+                </div>
+                <div class="team-member">
+                    <h3>Robert Lee</h3>
+                    <p>Head of Corporate Banking</p>
+                </div>
+                <div class="team-member">
+                    <h3>Emily Davis</h3>
+                    <p>Head of Customer Service</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
